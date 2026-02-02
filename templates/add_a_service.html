@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить услугу - CarMaster{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="welcome-header">Добавление автоуслуги</h1>
+    
+    <form method="POST" action="/add_a_service/">
+        <div class="form-group">
+            <label>Название автоуслуги</label>
+            <input type="text" name="name_of_service" required placeholder="Например: Замена масла">
+        </div>
+        
+        <div class="form-group">
+            <label>Стоимость услуги (руб.)</label>
+            <input type="number" name="price_of_service" required placeholder="Введите стоимость">
+        </div>
+
+        <div class="form-group">
+            <label>Описание услуги</label>
+            <textarea name="description_of_service" rows="4" placeholder="Подробное описание услуги, сроки выполнения, особенности..."></textarea>
+        </div>
+        
+        <button type="submit" class="btn">Добавить автоуслугу</button>
+    </form>
+
+    {% if itog == "1" %}
+    <div class="alert alert-success">
+        Автоуслуга успешно добавлена в систему
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    resize: vertical;
+    min-height: 100px;
+    font-family: Arial, sans-serif;
+}
+</style>
+{% endblock %}

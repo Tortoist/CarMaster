@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Услуги автосервиса - CarMaster{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="welcome-header">Услуги нашего автосервиса</h1>
+    
+    {% if slist and slist|length > 0 %}
+    <table>
+        <thead>
+            <tr>
+                <th>Код услуги</th>
+                <th>Название автоуслуги</th>
+                <th>Описание</th>
+                <th>Стоимость</th>
+                {% if user.role == 'manager' %}
+                <th>Действия</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in slist %}
+            <tr>
+                <td>{{ i[0] }}</td>
+                <td><strong>{{ i[1] }}</strong></td>
+                <td>{{ i[3] or 'Описание отсутствует' }}</td>
+                <td>{{ i[2] }} руб.</td>
+                {% if user.role == 'manager' %}
+                <td>
+                    <form method="POST" action="/delete_service/{{ i[0] }}" style="display: inline;" onsubmit="return confirm('Вы уверены, что хотите удалить эту услугу?')">
+                        <button type="submit" class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;">Удалить</button>
+                    </form>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Автоуслуги пока не добавлены в систему.</p>
+    {% endif %}
+
+    {% if request.args.get('success') == 'deleted' %}
+    <div class="alert alert-success">
+        Услуга успешно удалена!
+    </div>
+    {% endif %}
+
+    {% if request.args.get('error') == 'has_appointments' %}
+    <div class="alert alert-error">
+        Невозможно удалить услугу: на неё есть записи клиентов.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

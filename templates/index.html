@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1 class="welcome-header">Добро пожаловать в CarMaster!</h1>
+    <p>Профессиональный автосервис с качественным обслуживанием и ремонтом вашего автомобиля.</p>
+    
+    <div style="margin-top: 2rem;">
+        {% if user == '' or user == 'error' %}
+            <p>Для записи на автоуслуги необходимо <a href="/login_user/" class="btn">войти</a> или <a href="/reg_user/" class="btn">зарегистрироваться</a></p>
+        {% endif %}
+
+        {% if user.role == 'client' %}
+            <div class="grid-links">
+                <a href="/choose_a_service/" class="btn">Записаться на услугу</a>
+                <a href="/my_services/" class="btn">Мои записи</a>
+                <a href="/service_list/" class="btn">Услуги автосервиса</a>
+                <a href="/masters_list/" class="btn">Наши автомеханики</a>
+                <a href="/profile/" class="btn">Личный кабинет</a>
+            </div>
+        {% endif %}
+
+        {% if user.role == 'manager' %}
+            <div class="grid-links">
+                <a href="/add_a_service/" class="btn">Добавить услугу</a>
+                <a href="/add_a_master/" class="btn">Добавить автомеханика</a>
+                <a href="/service_list/" class="btn">Услуги автосервиса</a>
+                <a href="/masters_list/" class="btn">Наши автомеханики</a>
+                <a href="/manager_services/" class="btn">Все записи</a>
+            </div>
+        {% endif %}
+
+        {% if user.role == 'stuff' %}
+            <div class="grid-links">
+                <a href="/my_services/" class="btn">Мои заказы</a>
+                <a href="/service_list/" class="btn">Услуги автосервиса</a>
+                <a href="/masters_list/" class="btn">Наша команда</a>
+                <a href="/profile/" class="btn">Личный кабинет</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

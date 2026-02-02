@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Мои записи - CarMaster{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="welcome-header">Мои записи на автоуслуги</h1>
+    
+    {% if services and services|length > 0 %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Автоуслуга</th>
+                    <th>{% if user.role == 'client' %}Автомеханик{% else %}Клиент{% endif %}</th>
+                    <th>Стоимость</th>
+                    <th>Дата записи</th>
+                    <th>Время записи</th>
+                    <th>Модель и марка машины</th>
+                    <th>Номер заказа</th>
+                    <th>Удалить</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for service in services %}
+                <tr>
+                    <td>{{ service.service_title }}</td>
+                    <td>{{ service.master_name }}</td>
+                    <td>{{ service.price }} руб.</td>
+                    <td>{{ service.appointment_date }}</td>
+                    <td>{{ service.appointment_time }}</td>
+                    <td>{{ service.model_and_mark}} </td>
+                    <td>#{{ service.appointment_id }}</td>
+                    <td><form method="POST" action="/delete_appointment/{{ service.appointment_id }}" style="display: inline;" onsubmit="return confirm('Вы уверены, что хотите удалить эту услугу?')">
+                        <button type="submit" class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;">Удалить</button>
+                    </form></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>У вас пока нет записей на автоуслуги.</p>
+        {% if user.role == 'client' %}
+            <a href="/choose_a_service/" class="btn">Записаться на автоуслугу</a>
+        {% endif %}
+    {% endif %}
+
+    {% if q==1 %}
+    <p>услуга удалена успешно<p/>
+    {% endif %}
+</div>
+{% endblock %}

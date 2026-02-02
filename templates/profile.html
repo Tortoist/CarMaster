@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль - CarMaster{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="welcome-header">Личный кабинет</h1>
+    
+    <div class="profile-info">
+        <div class="info-card">
+            <h3>Основная информация</h3>
+            <p><strong>Имя:</strong> {{ user.nickname }}</p>
+            <p><strong>Роль:</strong> 
+                {% if user.role == 'client' %}Клиент автосервиса{% endif %}
+                {% if user.role == 'manager' %}Менеджер автосервиса{% endif %}
+                {% if user.role == 'stuff' %}Автомеханик{% endif %}
+            </p>
+        </div>
+        
+        <div class="info-card">
+            <h3>Контактные данные</h3>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Логин:</strong> {{ user.login }}</p>
+        </div>
+        
+        <div class="info-card">
+            <h3>Действия</h3>
+            <a href="/exit/" class="btn btn-danger" style="margin-top: 10px; display: inline-block;">Выйти из аккаунта</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

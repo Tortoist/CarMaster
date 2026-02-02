@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Все записи - CarMaster{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="welcome-header">Все записи клиентов</h1>
+    
+    {% if appointments and appointments|length > 0 %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID записи</th>
+                    <th>Клиент</th>
+                    <th>Автомеханик</th>
+                    <th>Услуга</th>
+                    <th>Стоимость</th>
+                    <th>Дата записи</th>
+                    <th>Время записи</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>#{{ appointment.appointment_id }}</td>
+                    <td>{{ appointment.client_name }}</td>
+                    <td>{{ appointment.master_name }}</td>
+                    <td>{{ appointment.service_title }}</td>
+                    <td>{{ appointment.price }} руб.</td>
+                    <td>{{ appointment.appointment_date }}</td>
+                    <td>{{ appointment.appointment_time }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 4px;">
+            <strong>Всего записей:</strong> {{ appointments|length }}
+        </div>
+    {% else %}
+        <p>На данный момент нет записей клиентов.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация - CarMaster{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="welcome-header">Регистрация в автосервисе</h1>
+    
+    <form method="POST" action="/reg_user/">
+        <div class="form-group">
+            <label>ФИО</label>
+            <input type="text" name="nickname" required placeholder="Введите ваше полное имя">
+        </div>
+        
+        <div class="form-group">
+            <label>Почта</label>
+            <input type="email" name="email" required placeholder="Ivan@mail.ru">
+        </div>
+        
+        <div class="form-group">
+            <label>Логин</label>
+            <input type="text" name="login" required placeholder="Придумайте логин">
+        </div>
+        
+        <div class="form-group">
+            <label>Пароль</label>
+            <input type="password" name="password1" required placeholder="Введите пароль">
+        </div>
+        
+        <div class="form-group">
+            <label>Подтверждение пароля</label>
+            <input type="password" name="password2" required placeholder="Повторите пароль">
+        </div>
+        
+        <button type="submit" class="btn">Зарегистрироваться</button>
+    </form>
+
+    {% if ret=='Успех' %}
+    <div class="alert alert-success">
+        Регистрация прошла успешно! Теперь вы можете записываться на автоуслуги.
+    </div>
+    <a href="/login_user/" class="btn">Войти в аккаунт</a>
+    {% endif %}
+
+    {% if ret=='Ошибка' %}
+    <div class="alert alert-error">
+        Ошибка регистрации. Возможно, пользователь с таким email или логином уже существует.
+    </div>
+    {% endif %}
+
+    {% if ret=='Неполн' %}
+    <div class="alert alert-error">
+        Заполните все поля формы.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

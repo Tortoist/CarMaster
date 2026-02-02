@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Наши автомеханики - CarMaster{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="welcome-header">Наша команда автомехаников</h1>
+    
+    {% if mlist and mlist|length > 0 %}
+    <table>
+        <thead>
+            <tr>
+                <th>ФИО автомеханика</th>
+                <th>Контактный email</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in mlist %}
+            <tr>
+                <td>{{ i[0] }}</td>
+                <td>{{ i[1] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>В системе пока нет зарегистрированных автомехаников.</p>
+    {% endif %}
+</div>
+{% endblock %}

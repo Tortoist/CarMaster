@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Авторизация - CarMaster{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="welcome-header">Авторизация</h1>
+    
+    {% if id == '' %}
+    <form method="POST" action="/login_user/">
+        <div class="form-group">
+            <label>Логин</label>
+            <input type="text" name="login" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Пароль</label>
+            <input type="password" name="password1" required>
+        </div>
+        
+        <button type="submit" class="btn">Войти в систему</button>
+    </form>
+    
+    <p style="margin-top: 1rem;">
+        Нет аккаунта? <a href="/reg_user/">Зарегистрируйтесь</a>
+    </p>
+    {% endif %}
+
+    {% if id == 'error' %}
+    <div class="alert alert-error">
+        Пользователь не найден. Проверьте логин и пароль.
+    </div>
+    <div style="margin-top: 1rem;">
+        <a href="/login_user/" class="btn">Авторизация</a>
+        <a href="/reg_user/" class="btn">Регистрация</a>
+    </div>
+    {% endif %}
+
+    {% if id > '0' and id != 'error' %}
+    <div class="alert alert-success">
+        Авторизация прошла успешно
+    </div>
+    <div style="margin-top: 1rem;">
+        <a href="/profile/" class="btn">Личный кабинет</a>
+        <a href="/" class="btn">На главную</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

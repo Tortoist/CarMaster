@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CarMaster - Автосервис{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="/" class="logo">CarMaster</a>
+            <div class="nav-links">
+                {% if user and user != '' and user != 'error' %}
+                    <a href="/">Главная</a>
+                    <a href="/profile/">Профиль</a>
+                    <a href="/exit/">Выход</a>
+                {% else %}
+                    <a href="/">Главная</a>
+                    <a href="/login_user/">Вход</a>
+                    <a href="/reg_user/">Регистрация</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
